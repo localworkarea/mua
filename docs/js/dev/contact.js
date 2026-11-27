@@ -1,8 +1,9 @@
 import "./main.min.js";
+import "./common.min.js";
 import "./faq2.min.js";
+import "./cta.min.js";
 /* empty css              */
-/* empty css        */
-/* empty css           */
+import "./brands.min.js";
 //#region src/components/custom/enquiry-form/enquiry-form.js
 function initEnquiryForm(section) {
 	if (section.dataset.attEnquiryFormInit === "true") return;

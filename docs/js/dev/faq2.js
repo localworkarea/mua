@@ -1,8 +1,9 @@
-import { n as slideToggle, r as slideUp, t as dataMediaQueries } from "./main.min.js";
+import { a as slideToggle, i as dataMediaQueries, o as slideUp, t as attLog } from "./common.min.js";
 //#region src/components/layout/spollers/spollers.js
 function spollers() {
 	const spollersArray = document.querySelectorAll("[data-att-spollers]");
 	if (spollersArray.length > 0) {
+		attLog(`_ATT_SPOLLERS_START`, spollersArray.length);
 		document.addEventListener("click", setSpollerAction);
 		const spollersRegular = Array.from(spollersArray).filter(function(item, index, self) {
 			return !item.dataset.attSpollers.split(",")[0];
@@ -109,4 +110,20 @@ function spollers() {
 	}
 }
 window.addEventListener("load", spollers);
+//#endregion
+//#region src/components/custom/faq/faq.js
+function hoverEdge(event, item) {
+	const rect = item.getBoundingClientRect();
+	return event.clientY < rect.top + rect.height / 2 ? "top" : "bottom";
+}
+if (window.matchMedia("(any-hover: hover)").matches) document.querySelectorAll(".faq__item").forEach((item) => {
+	item.addEventListener("mouseenter", (event) => {
+		item.dataset.hoverEdge = hoverEdge(event, item);
+		item.classList.add("is-hover");
+	});
+	item.addEventListener("mouseleave", (event) => {
+		item.dataset.hoverEdge = hoverEdge(event, item);
+		item.classList.remove("is-hover");
+	});
+});
 //#endregion

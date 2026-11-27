@@ -1,3 +1,4 @@
+import { n as bodyLockStatus, r as bodyLockToggle, s as uniqArray } from "./common.min.js";
 //#region \0vite/modulepreload-polyfill.js
 (function polyfill() {
 	const relList = document.createElement("link").relList;
@@ -29,164 +30,30 @@
 	}
 })();
 //#endregion
-//#region src/js/common/functions.js
-var slideUp = (target, duration = 500, showmore = 0) => {
-	if (!target.classList.contains("--slide")) {
-		target.classList.add("--slide");
-		target.style.transitionProperty = "height, margin, padding";
-		target.style.transitionDuration = duration + "ms";
-		target.style.height = `${target.offsetHeight}px`;
-		target.offsetHeight;
-		target.style.overflow = "hidden";
-		target.style.height = showmore ? `${showmore}px` : `0px`;
-		target.style.paddingTop = 0;
-		target.style.paddingBottom = 0;
-		target.style.marginTop = 0;
-		target.style.marginBottom = 0;
-		window.setTimeout(() => {
-			target.hidden = !showmore ? true : false;
-			!showmore && target.style.removeProperty("height");
-			target.style.removeProperty("padding-top");
-			target.style.removeProperty("padding-bottom");
-			target.style.removeProperty("margin-top");
-			target.style.removeProperty("margin-bottom");
-			!showmore && target.style.removeProperty("overflow");
-			target.style.removeProperty("transition-duration");
-			target.style.removeProperty("transition-property");
-			target.classList.remove("--slide");
-			document.dispatchEvent(new CustomEvent("slideUpDone", { detail: { target } }));
-		}, duration);
-	}
-};
-var slideDown = (target, duration = 500, showmore = 0) => {
-	if (!target.classList.contains("--slide")) {
-		target.classList.add("--slide");
-		target.hidden = target.hidden ? false : null;
-		showmore && target.style.removeProperty("height");
-		let height = target.offsetHeight;
-		target.style.overflow = "hidden";
-		target.style.height = showmore ? `${showmore}px` : `0px`;
-		target.style.paddingTop = 0;
-		target.style.paddingBottom = 0;
-		target.style.marginTop = 0;
-		target.style.marginBottom = 0;
-		target.offsetHeight;
-		target.style.transitionProperty = "height, margin, padding";
-		target.style.transitionDuration = duration + "ms";
-		target.style.height = height + "px";
-		target.style.removeProperty("padding-top");
-		target.style.removeProperty("padding-bottom");
-		target.style.removeProperty("margin-top");
-		target.style.removeProperty("margin-bottom");
-		window.setTimeout(() => {
-			target.style.removeProperty("height");
-			target.style.removeProperty("overflow");
-			target.style.removeProperty("transition-duration");
-			target.style.removeProperty("transition-property");
-			target.classList.remove("--slide");
-			document.dispatchEvent(new CustomEvent("slideDownDone", { detail: { target } }));
-		}, duration);
-	}
-};
-var slideToggle = (target, duration = 500) => {
-	if (target.hidden) return slideDown(target, duration);
-	else return slideUp(target, duration);
-};
-function uniqArray(array) {
-	return array.filter((item, index, self) => self.indexOf(item) === index);
-}
-function dataMediaQueries(array, dataSetValue) {
-	const media = Array.from(array).map((item) => {
-		const value = item.dataset?.[dataSetValue];
-		if (!value) return null;
-		return {
-			value,
-			item
-		};
-	}).filter(Boolean).map((item) => {
-		const [value, type = "max"] = item.value.split(",");
-		return {
-			value,
-			type,
-			item
-		};
-	});
-	if (media.length === 0) return [];
-	const breakpointsArray = media.map(({ value, type }) => `(${type}-width: ${value}px),${value},${type}`);
-	return [...new Set(breakpointsArray)].map((query) => {
-		const [mediaQuery, mediaBreakpoint, mediaType] = query.split(",");
-		const matchMedia = window.matchMedia(mediaQuery);
-		return {
-			itemsArray: media.filter((item) => item.value === mediaBreakpoint && item.type === mediaType),
-			matchMedia
-		};
+//#region src/components/layout/menu/menu.js
+function menuInit() {
+	document.addEventListener("click", function(e) {
+		if (bodyLockStatus && e.target.closest("[data-att-menu]")) {
+			bodyLockToggle();
+			document.documentElement.toggleAttribute("data-att-menu-open");
+		}
 	});
 }
+document.querySelector("[data-att-menu]") && window.addEventListener("load", menuInit);
 //#endregion
-//#region src/components/layout/header/header.js
-function initHeader(header) {
-	if (header.dataset.attHeaderInit === "true") return;
-	header.dataset.attHeaderInit = "true";
-	const nav = header.querySelector(".nav");
-	const menu = header.querySelector(".menu");
-	const actions = header.querySelector(".nav__actions");
-	if (!nav || !actions) return;
-	const active = header.dataset.active;
-	if (active && menu) {
-		const current = menu.querySelector(`a[data-nav="${active}"]`);
-		if (current) current.setAttribute("aria-current", "page");
-	}
-	const burger = document.createElement("button");
-	burger.type = "button";
-	burger.className = "nav__burger";
-	burger.setAttribute("aria-expanded", "false");
-	burger.setAttribute("aria-controls", "mobileMenu");
-	burger.setAttribute("aria-label", "Toggle menu");
-	burger.innerHTML = "<span class=\"nav__burger-x\" aria-hidden=\"true\"></span><span class=\"nav__burger-label\">Menu</span>";
-	actions.appendChild(burger);
-	const panel = document.createElement("div");
-	panel.className = "mobile-menu";
-	panel.id = "mobileMenu";
-	const inner = document.createElement("div");
-	inner.className = "mobile-menu__inner";
-	const links = document.createElement("nav");
-	links.className = "mobile-menu__links";
-	links.setAttribute("aria-label", "Mobile");
-	if (menu) menu.querySelectorAll("a").forEach((a) => {
-		const c = a.cloneNode(true);
-		c.className = "m-link";
-		if (a.getAttribute("aria-current")) c.setAttribute("aria-current", "page");
-		links.appendChild(c);
-	});
-	const acts = document.createElement("div");
-	acts.className = "mobile-menu__actions";
-	actions.querySelectorAll("a.btn").forEach((a) => {
-		const c = a.cloneNode(true);
-		c.classList.add("btn--lg");
-		acts.appendChild(c);
-	});
-	inner.appendChild(links);
-	inner.appendChild(acts);
-	panel.appendChild(inner);
-	header.appendChild(panel);
-	function setOpen(open) {
-		panel.classList.toggle("is-open", open);
-		burger.classList.toggle("is-open", open);
-		burger.setAttribute("aria-expanded", String(open));
-		burger.querySelector(".nav__burger-label").textContent = open ? "Close" : "Menu";
-	}
-	burger.addEventListener("click", () => setOpen(!panel.classList.contains("is-open")));
-	panel.addEventListener("click", (e) => {
-		if (e.target.closest("a")) setOpen(false);
-	});
-	window.addEventListener("resize", () => {
-		if (window.innerWidth > 1080) setOpen(false);
-	});
-	document.addEventListener("keydown", (e) => {
-		if (e.key === "Escape") setOpen(false);
+//#region src/components/layout/header/plugins/scroll/scroll.js
+function headerScroll() {
+	const header = document.querySelector("[data-att-header-scroll]");
+	const startPoint = header.dataset.attHeaderScroll ? header.dataset.attHeaderScroll : 1;
+	let timer;
+	document.addEventListener("scroll", function(e) {
+		const scrollTop = window.scrollY;
+		clearTimeout(timer);
+		if (scrollTop >= startPoint) !header.classList.contains("--h-scroll") && header.classList.add("--h-scroll");
+		else header.classList.contains("--h-scroll") && header.classList.remove("--h-scroll");
 	});
 }
-document.querySelectorAll("[data-att-header]").forEach(initHeader);
+document.querySelector("[data-att-header-scroll]") && window.addEventListener("load", headerScroll);
 //#endregion
 //#region src/components/effects/watcher/watcher.js
 var ScrollWatcher = class {
@@ -234,7 +101,6 @@ var ScrollWatcher = class {
 	getScrollWatcherConfig(paramsWatch) {
 		let configWatcher = {};
 		if (document.querySelector(paramsWatch.root)) configWatcher.root = document.querySelector(paramsWatch.root);
-		else if (paramsWatch.root !== "null") {}
 		configWatcher.rootMargin = paramsWatch.margin;
 		if (paramsWatch.margin.indexOf("px") < 0 && paramsWatch.margin.indexOf("%") < 0) return;
 		if (paramsWatch.threshold === "prx") {
@@ -271,4 +137,60 @@ var ScrollWatcher = class {
 };
 document.querySelector("[data-att-watcher]") && window.addEventListener("load", () => new ScrollWatcher({}));
 //#endregion
-export { slideToggle as n, slideUp as r, dataMediaQueries as t };
+//#region src/components/effects/parallax/parallax.js
+var DEFAULTS = { range: 6 };
+var active = /* @__PURE__ */ new Set();
+var ticking = false;
+function update(el) {
+	const rect = el.closest("[data-att-parallax-parent]").getBoundingClientRect();
+	const vh = window.innerHeight;
+	const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+	const range = Number(el.dataset.attParallaxRange) || DEFAULTS.range;
+	const sign = el.dataset.attParallaxDirection === "-" ? -1 : 1;
+	el.style.transform = `translate3d(0, ${(sign * range * (progress * 2 - 1)).toFixed(3)}%, 0)`;
+}
+function onScroll() {
+	if (ticking) return;
+	ticking = true;
+	requestAnimationFrame(() => {
+		active.forEach(update);
+		ticking = false;
+	});
+}
+function initParallax() {
+	const images = document.querySelectorAll("[data-att-parallax-parent] [data-att-parallax]");
+	if (!images.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach((entry) => {
+			const el = entry.target.querySelector("[data-att-parallax]");
+			if (entry.isIntersecting) {
+				active.add(el);
+				update(el);
+			} else active.delete(el);
+		});
+	});
+	images.forEach((el) => {
+		update(el);
+		observer.observe(el.closest("[data-att-parallax-parent]"));
+	});
+	window.addEventListener("scroll", onScroll, { passive: true });
+	window.addEventListener("resize", onScroll);
+}
+initParallax();
+//#endregion
+//#region src/components/effects/btn-clone/btn-clone.js
+function cloneLabel(btn) {
+	if (btn.querySelector(".btn__labels")) return;
+	const label = document.createElement("span");
+	label.className = "btn__label";
+	label.append(...btn.childNodes);
+	const clone = label.cloneNode(true);
+	clone.classList.add("btn__label--clone");
+	clone.setAttribute("aria-hidden", "true");
+	const stack = document.createElement("span");
+	stack.className = "btn__labels";
+	stack.append(label, clone);
+	btn.append(stack);
+}
+document.querySelectorAll("[data-att-btn-clone]").forEach(cloneLabel);
+//#endregion
