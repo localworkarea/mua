@@ -5,8 +5,8 @@ import { n as lazyModule, t as __vitePreload } from "./cta.min.js";
 /* empty css              */
 import "./brands.min.js";
 import "./testimonials.min.js";
-//#region src/components/custom/arc-gallery/_config.js
-var _config_default = {
+//#region src/components/custom/arc-gallery/config.js
+var config_default = {
 	rootMargin: "500px 0px",
 	scrollSpeed: 3.4,
 	scrollEase: .07,
@@ -47,12 +47,12 @@ function initArcGallery(root) {
 	root.dataset.attArcGalleryInit = "true";
 	const fallback = () => root.classList.add("is-fallback");
 	const start = () => __vitePreload(async () => {
-		const { mountArcGallery } = await import("./_engine.min.js");
+		const { mountArcGallery } = await import("./engine.min.js");
 		return { mountArcGallery };
 	}, [], import.meta.url).then(({ mountArcGallery }) => {
-		if (!mountArcGallery(root, _config_default)) fallback();
+		if (!mountArcGallery(root, config_default)) fallback();
 	}).catch(fallback);
-	lazyModule(root, start, { rootMargin: _config_default.rootMargin });
+	lazyModule(root, start, { rootMargin: config_default.rootMargin });
 }
 document.querySelectorAll("[data-att-arc-gallery]").forEach(initArcGallery);
 //#endregion

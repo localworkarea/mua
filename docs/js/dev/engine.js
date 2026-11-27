@@ -1,4 +1,4 @@
-//#region src/components/custom/arc-gallery/_engine.js
+//#region src/components/custom/arc-gallery/engine.js
 var SEGMENTS_X = 32;
 var SEGMENTS_Y = 24;
 var INTRO_SECONDS = 1.4;

@@ -1,4 +1,4 @@
-//#region src/components/custom/photogrid/_engine.js
+//#region src/components/custom/photogrid/engine.js
 var clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 var REVEAL_MARGIN = "0px 0px -6% 0px";
 var LOAD_TIMEOUT = 2500;

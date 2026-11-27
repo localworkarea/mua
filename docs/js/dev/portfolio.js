@@ -5,8 +5,8 @@ import { n as lazyModule, t as __vitePreload } from "./cta.min.js";
 /* empty css              */
 import "./brands.min.js";
 import "./testimonials.min.js";
-//#region src/components/custom/photogrid/_config.js
-var _config_default = {
+//#region src/components/custom/photogrid/config.js
+var config_default = {
 	rootMargin: "500px 0px",
 	columns: "auto",
 	columnWidth: 250,
@@ -26,15 +26,15 @@ var _config_default = {
 };
 //#endregion
 //#region src/components/custom/photogrid/photogrid.js
-var loadLightbox = () => __vitePreload(() => import("./_lightbox.min.js"), [], import.meta.url);
+var loadLightbox = () => __vitePreload(() => import("./lightbox.min.js"), [], import.meta.url);
 function initPhotogrid(root) {
 	if (root.dataset.attPhotogridInit === "true") return;
 	root.dataset.attPhotogridInit = "true";
 	lazyModule(root, () => __vitePreload(async () => {
-		const { mountPhotogrid } = await import("./_engine2.min.js");
+		const { mountPhotogrid } = await import("./engine2.min.js");
 		return { mountPhotogrid };
-	}, [], import.meta.url).then(({ mountPhotogrid }) => mountPhotogrid(root, _config_default)).catch(() => {}));
-	if (_config_default.lightbox === false) return;
+	}, [], import.meta.url).then(({ mountPhotogrid }) => mountPhotogrid(root, config_default)).catch(() => {}));
+	if (config_default.lightbox === false) return;
 	const prefetch = () => {
 		loadLightbox().catch(() => {});
 		root.removeEventListener("pointerover", prefetch);
@@ -48,7 +48,7 @@ function initPhotogrid(root) {
 		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
 		event.preventDefault();
 		const links = [...root.querySelectorAll(".photogrid__card")];
-		loadLightbox().then(({ openLightbox }) => openLightbox(links, links.indexOf(link), _config_default)).catch(() => {
+		loadLightbox().then(({ openLightbox }) => openLightbox(links, links.indexOf(link), config_default)).catch(() => {
 			window.location.href = link.href;
 		});
 	});

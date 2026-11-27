@@ -1,4 +1,4 @@
-//#region src/components/effects/image-trail/_image-trail.js
+//#region src/components/effects/image-trail/image-trail.js
 var EASE_SHOW = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";
 var EASE_HIDE = "cubic-bezier(0.215, 0.61, 0.355, 1)";
 var DEFAULTS = {

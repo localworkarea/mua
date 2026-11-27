@@ -583,8 +583,8 @@ var TextSplitter = class {
 */
 var splitText = (target, parameters) => new TextSplitter(target, parameters);
 //#endregion
-//#region src/components/effects/splittext/_config.js
-var _config_default = {
+//#region src/components/effects/splittext/config.js
+var config_default = {
 	mode: "words",
 	mask: true,
 	duration: .85,
@@ -631,7 +631,7 @@ var VARS = [
 	"ease"
 ];
 function settings() {
-	const { breakpoints = [], ...base } = _config_default;
+	const { breakpoints = [], ...base } = config_default;
 	const match = breakpoints.find((bp) => window.innerWidth <= bp.maxWidth);
 	if (!match) return base;
 	const { maxWidth, ...override } = match;
@@ -704,7 +704,7 @@ function lazyModule(targets, load, { rootMargin = "500px 0px" } = {}) {
 	}
 }
 //#endregion
-//#region src/components/effects/image-trail/_config.js
+//#region src/components/effects/image-trail/config.js
 var TRAIL = {
 	images: [
 		"" + new URL("../assets/img/trail/work-bridal.webp", import.meta.url).href,
@@ -801,7 +801,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var hasMouse = window.matchMedia("(any-hover: hover) and (pointer: fine)").matches;
 if (!reduced && (hasMouse || TRAIL_TOUCH.enabled)) lazyModule("[data-att-cta]", (section) => __vitePreload(async () => {
-	const { mountImageTrail } = await import("./_image-trail.min.js");
+	const { mountImageTrail } = await import("./image-trail.min.js");
 	return { mountImageTrail };
 }, [], import.meta.url).then(({ mountImageTrail }) => mountImageTrail(section, hasMouse ? TRAIL : {
 	...TRAIL,

@@ -3249,7 +3249,7 @@ function Navigation({ swiper, extendParams, on, emit }) {
 	});
 }
 //#endregion
-//#region src/components/custom/testimonials/_slider.js
+//#region src/components/custom/testimonials/testi-slider.js
 function mountTestiSlider(el) {
 	if (el.swiper) return el.swiper;
 	const nav = el.parentElement.querySelector(".testi__nav");
