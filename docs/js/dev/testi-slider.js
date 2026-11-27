@@ -3260,7 +3260,7 @@ function mountTestiSlider(el) {
 		speed: 600,
 		breakpoints: { 681: {
 			spaceBetween: 14,
-			slidesPerView: 2
+			slidesPerView: 2.2
 		} },
 		navigation: {
 			prevEl: nav?.querySelector("[data-testi-prev]"),

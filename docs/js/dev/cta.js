@@ -707,14 +707,14 @@ function lazyModule(targets, load, { rootMargin = "500px 0px" } = {}) {
 //#region src/components/effects/image-trail/config.js
 var TRAIL = {
 	images: [
-		"" + new URL("../assets/img/trail/work-bridal.webp", import.meta.url).href,
+		"" + new URL("../assets/img/trail/1-360.webp", import.meta.url).href,
 		"" + new URL("../assets/img/trail/work-evening.webp", import.meta.url).href,
 		"" + new URL("../assets/img/trail/work-photoshoot.webp", import.meta.url).href,
-		"" + new URL("../assets/img/trail/work-softglam.webp", import.meta.url).href,
+		"" + new URL("../assets/img/trail/4-480.webp", import.meta.url).href,
 		"" + new URL("../assets/img/trail/yana-editorial.webp", import.meta.url).href,
 		"" + new URL("../assets/img/trail/yana-look-2.webp", import.meta.url).href,
 		"" + new URL("../assets/img/trail/kit-flatlay.webp", import.meta.url).href,
-		"" + new URL("../assets/img/trail/london.webp", import.meta.url).href
+		"" + new URL("../assets/img/trail/2-360.webp", import.meta.url).href
 	],
 	size: 190,
 	aspect: 1.1,
