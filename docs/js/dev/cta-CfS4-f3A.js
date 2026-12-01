@@ -801,7 +801,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var hasMouse = window.matchMedia("(any-hover: hover) and (pointer: fine)").matches;
 if (!reduced && (hasMouse || TRAIL_TOUCH.enabled)) lazyModule("[data-att-cta]", (section) => __vitePreload(async () => {
-	const { mountImageTrail } = await import("./image-trail.min.js");
+	const { mountImageTrail } = await import("./image-trail-kNy-2pQi.min.js");
 	return { mountImageTrail };
 }, [], import.meta.url).then(({ mountImageTrail }) => mountImageTrail(section, hasMouse ? TRAIL : {
 	...TRAIL,

@@ -1,10 +1,11 @@
-import "./main.min.js";
-import "./common.min.js";
-import "./faq2.min.js";
-import { n as lazyModule, t as __vitePreload } from "./cta.min.js";
-/* empty css              */
-import "./brands.min.js";
-import "./testimonials.min.js";
+import "./main-BBnnQFvL.min.js";
+import "./common-BSsnr7XE.min.js";
+import "./faq-HIaM1jut.min.js";
+import "./parallax-aTT2Ce_i.min.js";
+import { n as lazyModule, t as __vitePreload } from "./cta-CfS4-f3A.min.js";
+/* empty css                      */
+import "./brands-DfQLXfi6.min.js";
+import "./testimonials-CzVlNfvG.min.js";
 //#region src/components/custom/arc-gallery/config.js
 var config_default = {
 	rootMargin: "500px 0px",
@@ -47,7 +48,7 @@ function initArcGallery(root) {
 	root.dataset.attArcGalleryInit = "true";
 	const fallback = () => root.classList.add("is-fallback");
 	const start = () => __vitePreload(async () => {
-		const { mountArcGallery } = await import("./engine.min.js");
+		const { mountArcGallery } = await import("./engine-BMmDL9dc.min.js");
 		return { mountArcGallery };
 	}, [], import.meta.url).then(({ mountArcGallery }) => {
 		if (!mountArcGallery(root, config_default)) fallback();
