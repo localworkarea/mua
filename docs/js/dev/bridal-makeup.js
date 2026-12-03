@@ -1,10 +1,10 @@
 import "./main-BBnnQFvL.min.js";
 import "./common-Br2LRBd2.min.js";
 import "./faq-BrLuhToK.min.js";
-import "./parallax-CaYGipuV.min.js";
-import "./cta-CfS4-f3A.min.js";
+import "./parallax-DQ9wW8Ln.min.js";
+import "./cta-CSm-FUlb.min.js";
 /* empty css                       */
 /* empty css                          */
-import "./brands-DfQLXfi6.min.js";
-import "./ask-dialog-CAsr0j0p.min.js";
-import "./testimonials-HVw0Pxec.min.js";
+import "./brands-Dpo-XgiK.min.js";
+import "./ask-dialog-6LOe-VUi.min.js";
+import "./testimonials-Dbi7QkvC.min.js";

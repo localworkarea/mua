@@ -1,12 +1,15 @@
 import "./main-BBnnQFvL.min.js";
 import "./common-Br2LRBd2.min.js";
 import "./faq-BrLuhToK.min.js";
-import "./parallax-CaYGipuV.min.js";
-import { n as lazyModule, t as __vitePreload } from "./cta-CfS4-f3A.min.js";
+import { n as lazyModule, t as bgVideo } from "./parallax-DQ9wW8Ln.min.js";
+import { t as __vitePreload } from "./cta-CSm-FUlb.min.js";
 /* empty css                      */
-import "./brands-DfQLXfi6.min.js";
-import "./ask-dialog-CAsr0j0p.min.js";
-import "./testimonials-HVw0Pxec.min.js";
+import "./brands-Dpo-XgiK.min.js";
+import "./ask-dialog-6LOe-VUi.min.js";
+import "./testimonials-Dbi7QkvC.min.js";
+//#region src/components/pages/index/index.js
+bgVideo(".hero__video video");
+//#endregion
 //#region src/components/custom/arc-gallery/config.js
 var config_default = {
 	rootMargin: "500px 0px",
