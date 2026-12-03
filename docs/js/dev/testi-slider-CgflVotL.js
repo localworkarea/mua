@@ -3258,6 +3258,7 @@ function mountTestiSlider(el) {
 		slidesPerView: 1,
 		spaceBetween: 8,
 		speed: 600,
+		watchSlidesProgress: true,
 		breakpoints: { 681: {
 			spaceBetween: 14,
 			slidesPerView: 2.2

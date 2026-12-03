@@ -1,4 +1,4 @@
 import "./main-BBnnQFvL.min.js";
-import "./common-BSsnr7XE.min.js";
-import "./parallax-aTT2Ce_i.min.js";
+import "./common-Br2LRBd2.min.js";
+import "./parallax-CaYGipuV.min.js";
 /* empty css                       */

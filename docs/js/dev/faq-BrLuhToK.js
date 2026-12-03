@@ -1,4 +1,4 @@
-import { a as slideToggle, i as dataMediaQueries, o as slideUp, t as attLog } from "./common-BSsnr7XE.min.js";
+import { c as slideUp, o as dataMediaQueries, s as slideToggle, t as attLog } from "./common-Br2LRBd2.min.js";
 //#region src/components/layout/spollers/spollers.js
 function spollers() {
 	const spollersArray = document.querySelectorAll("[data-att-spollers]");
