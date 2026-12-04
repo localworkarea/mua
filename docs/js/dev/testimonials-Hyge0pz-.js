@@ -1,5 +1,5 @@
-import { n as lazyModule } from "./parallax-DQ9wW8Ln.min.js";
-import { t as __vitePreload } from "./cta-CSm-FUlb.min.js";
+import { t as __vitePreload } from "./common-DrbIjwz5.min.js";
+import { n as lazyModule } from "./parallax-C9Owt6_X.min.js";
 //#region src/components/custom/testimonials/testimonials.js
 lazyModule("[data-testi-slider]", (el) => __vitePreload(async () => {
 	const { mountTestiSlider } = await import("./testi-slider-CgflVotL.min.js");

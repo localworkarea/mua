@@ -1,5 +1,5 @@
 import "./main-BBnnQFvL.min.js";
-import "./common-Br2LRBd2.min.js";
+import "./common-DrbIjwz5.min.js";
 import { a as clearBooking, c as saveBooking, n as readCatalog, r as toggleSummary, s as readBooking, t as createCart } from "./catalog-core-CGA3r7xp.min.js";
 import { i as initPickers, n as formatDate, r as formatTime, t as sendForm } from "./send-D_GHnmgv.min.js";
 //#region src/components/custom/request/request.js

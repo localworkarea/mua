@@ -136,7 +136,79 @@ function dataMediaQueries(array, dataSetValue) {
 	});
 }
 //#endregion
+//#region \0vite/preload-helper.js
+var scriptRel = "modulepreload";
+var assetsURL = function(dep, importerUrl) {
+	return new URL(dep, importerUrl).href;
+};
+var seen = {};
+var __vitePreload = function preload(baseModule, deps, importerUrl) {
+	let promise = Promise.resolve();
+	if (deps && deps.length > 0) {
+		const links = document.getElementsByTagName("link");
+		const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
+		const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
+		function allSettled(promises) {
+			return Promise.all(promises.map((p) => Promise.resolve(p).then((value) => ({
+				status: "fulfilled",
+				value
+			}), (reason) => ({
+				status: "rejected",
+				reason
+			}))));
+		}
+		promise = allSettled(deps.map((dep) => {
+			dep = assetsURL(dep, importerUrl);
+			if (dep in seen) return;
+			seen[dep] = true;
+			const isCss = dep.endsWith(".css");
+			const cssSelector = isCss ? "[rel=\"stylesheet\"]" : "";
+			if (!!importerUrl) for (let i = links.length - 1; i >= 0; i--) {
+				const link = links[i];
+				if (link.href === dep && (!isCss || link.rel === "stylesheet")) return;
+			}
+			else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) return;
+			const link = document.createElement("link");
+			link.rel = isCss ? "stylesheet" : scriptRel;
+			if (!isCss) link.as = "script";
+			link.crossOrigin = "";
+			link.href = dep;
+			if (cspNonce) link.setAttribute("nonce", cspNonce);
+			document.head.appendChild(link);
+			if (isCss) return new Promise((res, rej) => {
+				link.addEventListener("load", res);
+				link.addEventListener("error", () => rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`)));
+			});
+		}));
+	}
+	function handlePreloadError(err) {
+		const e = new Event("vite:preloadError", { cancelable: true });
+		e.payload = err;
+		window.dispatchEvent(e);
+		if (!e.defaultPrevented) throw err;
+	}
+	return promise.then((res) => {
+		for (const item of res || []) {
+			if (item.status !== "rejected") continue;
+			handlePreloadError(item.reason);
+		}
+		return baseModule().catch(handlePreloadError);
+	});
+};
+//#endregion
+//#region src/js/common/smooth-scroll.js
+var QUERY = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+function smoothScroll() {
+	if (!window.matchMedia?.(QUERY).matches) return;
+	if (document.querySelector("[data-att-request]")) return;
+	const start = () => __vitePreload(() => import("./smooth-scroll-engine-BEIlzlto.min.js").then((m) => m.mount()), [], import.meta.url);
+	const idle = () => "requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2e3 }) : setTimeout(start, 200);
+	if (document.readyState === "complete") idle();
+	else window.addEventListener("load", idle, { once: true });
+}
+//#endregion
 //#region src/js/app.js
 addLoadedAttr();
+smoothScroll();
 //#endregion
-export { bodyUnlock as a, slideUp as c, bodyLockToggle as i, uniqArray as l, bodyLock as n, dataMediaQueries as o, bodyLockStatus as r, slideToggle as s, attLog as t };
+export { bodyLockToggle as a, slideToggle as c, bodyLockStatus as i, slideUp as l, attLog as n, bodyUnlock as o, bodyLock as r, dataMediaQueries as s, __vitePreload as t, uniqArray as u };
