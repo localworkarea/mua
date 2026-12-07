@@ -1,5 +1,5 @@
 import { t as __vitePreload } from "./common-DrbIjwz5.min.js";
-import { n as lazyModule } from "./parallax-C8bN4ozo.min.js";
+import { n as lazyModule } from "./watcher-M0deBCBW.min.js";
 //#region src/components/custom/brands/brands.js
 var MARQUEE = {
 	speed: 500,

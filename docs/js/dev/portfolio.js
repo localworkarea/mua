@@ -1,12 +1,13 @@
 import "./main-BBnnQFvL.min.js";
 import { t as __vitePreload } from "./common-DrbIjwz5.min.js";
-import { n as lazyModule } from "./parallax-C8bN4ozo.min.js";
-import "./cta-AFge1Miw.min.js";
+import { n as lazyModule } from "./watcher-M0deBCBW.min.js";
+import "./cta-g_813ivd.min.js";
+import "./parallax-Zo3zSY_h.min.js";
 /* empty css                      */
 /* empty css                       */
-import "./brands-DLnFb9K6.min.js";
+import "./brands-cJC7Ejht.min.js";
 import "./ask-dialog-VmyiBS1X.min.js";
-import "./testimonials-CtyIWtJd.min.js";
+import "./testimonials-DZlKQeFk.min.js";
 //#region src/components/custom/photogrid/config.js
 var config_default = {
 	rootMargin: "500px 0px",

@@ -2,7 +2,8 @@ import "./ask-form-BIL9Xyav.min.js";
 import "./main-BBnnQFvL.min.js";
 import "./common-DrbIjwz5.min.js";
 import "./faq-LpNcmxsk.min.js";
-import "./parallax-C8bN4ozo.min.js";
-import "./cta-AFge1Miw.min.js";
+import "./watcher-M0deBCBW.min.js";
+import "./cta-g_813ivd.min.js";
+import "./parallax-Zo3zSY_h.min.js";
 /* empty css                       */
-import "./brands-DLnFb9K6.min.js";
+import "./brands-cJC7Ejht.min.js";

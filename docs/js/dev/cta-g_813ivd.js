@@ -1,5 +1,5 @@
 import { t as __vitePreload } from "./common-DrbIjwz5.min.js";
-import { n as lazyModule } from "./parallax-C8bN4ozo.min.js";
+import { n as lazyModule } from "./watcher-M0deBCBW.min.js";
 //#region node_modules/animejs/dist/modules/core/consts.js
 /**
 * Anime.js - core - ESM
