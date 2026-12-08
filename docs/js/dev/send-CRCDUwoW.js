@@ -401,13 +401,101 @@ function initPickers(scope = document) {
 //#endregion
 //#region src/components/forms/send/send.js
 var DEMO_DELAY = 700;
-async function sendForm(type, payload) {
-	await new Promise((resolve) => setTimeout(resolve, DEMO_DELAY));
-	return {
-		ok: true,
-		type,
-		payload
+var api = document.querySelector("meta[name=\"mua-forms\"]")?.content || "";
+var FORMS = "[data-ask-form], [data-bk-form]";
+var TRAP = "website";
+var REFRESH = 1800 * 1e3;
+var STALE = 1500 * 1e3;
+var MIN_AGE = 2100;
+var token = "";
+var issued = 0;
+var pending = null;
+function refresh() {
+	if (!pending) pending = fetch(`${api}token`, {
+		method: "POST",
+		credentials: "same-origin"
+	}).then((r) => r.ok ? r.json() : null).then((j) => {
+		if (j?.t) {
+			token = j.t;
+			issued = Date.now();
+		}
+	}).catch(() => {}).finally(() => {
+		pending = null;
+	});
+	return pending;
+}
+var stale = () => !token || Date.now() - issued > STALE;
+function addTrap(form) {
+	if (form.querySelector(`[name="${TRAP}"]`)) return;
+	const box = document.createElement("div");
+	box.setAttribute("aria-hidden", "true");
+	box.style.cssText = "position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important";
+	const input = document.createElement("input");
+	input.type = "text";
+	input.name = TRAP;
+	input.tabIndex = -1;
+	input.autocomplete = "off";
+	box.append(input);
+	form.append(box);
+}
+if (api) {
+	document.querySelectorAll(FORMS).forEach(addTrap);
+	refresh();
+	setInterval(refresh, REFRESH);
+	document.addEventListener("visibilitychange", () => {
+		if (!document.hidden && stale()) refresh();
+	});
+	document.addEventListener("focusin", (e) => {
+		if (e.target.closest?.(FORMS) && stale()) refresh();
+	});
+}
+async function sendForm(type, payload, form) {
+	const result = await post(type, payload, form);
+	if (result.ok) document.dispatchEvent(new CustomEvent("mua:sent", { detail: { form: type } }));
+	return result;
+}
+async function post(type, payload, form) {
+	if (!api) {
+		await new Promise((resolve) => setTimeout(resolve, DEMO_DELAY));
+		return {
+			ok: true,
+			type,
+			payload
+		};
+	}
+	if (stale()) await refresh();
+	if (!token) return {
+		ok: false,
+		code: "token"
 	};
+	const wait = issued + MIN_AGE - Date.now();
+	if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+	const body = {
+		...payload,
+		token,
+		[TRAP]: form?.querySelector(`[name="${TRAP}"]`)?.value || ""
+	};
+	token = "";
+	try {
+		const res = await fetch(`${api}${type}`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			credentials: "same-origin",
+			body: JSON.stringify(body)
+		});
+		const data = await res.json().catch(() => null);
+		return {
+			ok: res.ok && data?.ok === true,
+			code: data?.code
+		};
+	} catch {
+		return {
+			ok: false,
+			code: "network"
+		};
+	} finally {
+		refresh();
+	}
 }
 //#endregion
 export { initPickers as i, formatDate as n, formatTime as r, sendForm as t };

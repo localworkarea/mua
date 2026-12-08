@@ -1,7 +1,7 @@
-import "./main-BBnnQFvL.min.js";
+import "./main-CkoTed89.min.js";
 import "./common-DrbIjwz5.min.js";
-import { a as clearBooking, c as saveBooking, n as readCatalog, r as toggleSummary, s as readBooking, t as createCart } from "./catalog-core-CGA3r7xp.min.js";
-import { i as initPickers, n as formatDate, r as formatTime, t as sendForm } from "./send-D_GHnmgv.min.js";
+import { a as clearBooking, c as saveBooking, n as readCatalog, r as toggleSummary, s as readBooking, t as createCart } from "./catalog-core-TkNZg5qn.min.js";
+import { i as initPickers, n as formatDate, r as formatTime, t as sendForm } from "./send-CRCDUwoW.min.js";
 //#region src/components/custom/request/request.js
 var NEXT_LABELS = {
 	1: "Continue",
@@ -260,7 +260,7 @@ function initRequest(root) {
 		btn.disabled = true;
 		btn.setAttribute("aria-busy", "true");
 		try {
-			if (!(await sendForm("booking", buildPayload()))?.ok) throw new Error("not sent");
+			if (!(await sendForm("booking", buildPayload(), form))?.ok) throw new Error("not sent");
 		} catch {
 			return showStepError("Your request wasn’t sent. Please try again or message me on WhatsApp.");
 		} finally {

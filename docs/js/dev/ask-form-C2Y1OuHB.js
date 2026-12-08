@@ -1,4 +1,4 @@
-import { i as initPickers, t as sendForm } from "./send-D_GHnmgv.min.js";
+import { i as initPickers, t as sendForm } from "./send-CRCDUwoW.min.js";
 //#region \0rolldown/runtime.js
 var __defProp = Object.defineProperty;
 var __exportAll = (all, no_symbols) => {
@@ -74,7 +74,7 @@ function initAskForm(scope, { service = "" } = {}) {
 			date: value("date"),
 			location: value("location"),
 			message: value("message"),
-			page: window.location.pathname.split("/").pop() || "index.html",
+			page: window.location.pathname,
 			consent: form.elements.consent.checked
 		};
 	}
@@ -89,7 +89,7 @@ function initAskForm(scope, { service = "" } = {}) {
 		submit.setAttribute("aria-busy", "true");
 		sendError.hidden = true;
 		try {
-			if (!(await sendForm("question", payload()))?.ok) throw new Error("not sent");
+			if (!(await sendForm("question", payload(), form))?.ok) throw new Error("not sent");
 			form.classList.add("is-sent");
 			success.focus();
 		} catch {

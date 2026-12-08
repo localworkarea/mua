@@ -12,9 +12,9 @@ function readBooking() {
 		if (!data || typeof data !== "object") return empty();
 		return {
 			services: data.services && typeof data.services === "object" ? data.services : {},
-			details: data.details && typeof data.details === "object" ? data.details : {},
-			step: Number(data.step) || 1,
-			reached: Number(data.reached) || 1
+			details: {},
+			step: Math.min(Number(data.step) || 1, 2),
+			reached: Math.min(Number(data.reached) || 1, 2)
 		};
 	} catch {
 		return empty();
@@ -22,7 +22,12 @@ function readBooking() {
 }
 function saveBooking(state) {
 	try {
-		sessionStorage.setItem(KEY, JSON.stringify(state));
+		const { services, step, reached } = state;
+		sessionStorage.setItem(KEY, JSON.stringify({
+			services,
+			step,
+			reached
+		}));
 	} catch {}
 }
 function clearBooking() {
@@ -30,11 +35,11 @@ function clearBooking() {
 		sessionStorage.removeItem(KEY);
 	} catch {}
 }
-function continueToDetails(state, url = "booking.html") {
+function continueToDetails(state, url) {
 	state.step = 2;
 	state.reached = Math.max(state.reached, 2);
 	saveBooking(state);
-	window.location.href = url;
+	window.location.href = url || "booking.html";
 }
 var money = (n) => `£${n.toLocaleString("en-GB")}`;
 function readCatalog(root) {

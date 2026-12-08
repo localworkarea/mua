@@ -699,11 +699,28 @@ var TRAIL_TOUCH = {
 //#region src/components/custom/cta/cta.js
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var hasMouse = window.matchMedia("(any-hover: hover) and (pointer: fine)").matches;
-if (!reduced && (hasMouse || TRAIL_TOUCH.enabled)) lazyModule("[data-att-cta]", (section) => __vitePreload(async () => {
-	const { mountImageTrail } = await import("./image-trail-kNy-2pQi.min.js");
-	return { mountImageTrail };
-}, [], import.meta.url).then(({ mountImageTrail }) => mountImageTrail(section, hasMouse ? TRAIL : {
-	...TRAIL,
-	touch: TRAIL_TOUCH
-})), { rootMargin: "500px 0px" });
+function trailImages(section) {
+	if (section.dataset.trailImages === void 0) return TRAIL.images;
+	try {
+		const list = JSON.parse(section.dataset.trailImages);
+		return Array.isArray(list) ? list.filter((src) => typeof src === "string") : [];
+	} catch {
+		return [];
+	}
+}
+if (!reduced && (hasMouse || TRAIL_TOUCH.enabled)) lazyModule("[data-att-cta]", (section) => {
+	const images = trailImages(section);
+	if (!images.length) return;
+	return __vitePreload(async () => {
+		const { mountImageTrail } = await import("./image-trail-kNy-2pQi.min.js");
+		return { mountImageTrail };
+	}, [], import.meta.url).then(({ mountImageTrail }) => mountImageTrail(section, hasMouse ? {
+		...TRAIL,
+		images
+	} : {
+		...TRAIL,
+		images,
+		touch: TRAIL_TOUCH
+	}));
+}, { rootMargin: "500px 0px" });
 //#endregion

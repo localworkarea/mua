@@ -1,4 +1,4 @@
-import { c as saveBooking, i as watchSticky, n as readCatalog, o as continueToDetails, r as toggleSummary, s as readBooking, t as createCart } from "./catalog-core-CGA3r7xp.min.js";
+import { c as saveBooking, i as watchSticky, n as readCatalog, o as continueToDetails, r as toggleSummary, s as readBooking, t as createCart } from "./catalog-core-TkNZg5qn.min.js";
 //#region src/components/custom/pricing/pricing.js
 function filterCategories(root) {
 	const only = (root.dataset.only || "").split(" ").filter(Boolean);
@@ -38,7 +38,7 @@ function initPricing(root) {
 			return;
 		} else if (t.matches("[data-bk-next]")) {
 			if (!cart.selected().length) return showError("Choose at least one service.");
-			continueToDetails(state);
+			continueToDetails(state, t.dataset.bkUrl);
 			return;
 		} else return;
 		saveBooking(state);
